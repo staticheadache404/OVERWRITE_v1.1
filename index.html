@@ -152,7 +152,7 @@
   }
   .cctv-frame.active{ display:block; }
   .cctv-frame img{ width:100%; height:100%; object-fit:cover; display:block; animation:cctvFlicker 2.2s infinite; }
-  @keyframes cctvFlicker{ 0%,100%{opacity:1;} 92%{opacity:1;} 93%{opacity:.75;} 94%{opacity:1;} 97%{opacity:.85;} 98%{opacity:1;} }
+  @keyframes cctvFlicker{ 0%,100%{opacity:1;} 89%{opacity:1;} 91%{opacity:.75;} 93%{opacity:1;} 96%{opacity:.85;} 98%{opacity:1;} }
   .cctv-frame::before{
     content:""; position:absolute; inset:0; pointer-events:none;
     background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0.25) 1px, rgba(0,0,0,0) 2px);
@@ -586,9 +586,9 @@
       const div = document.createElement("div");
       div.className = "frag-quote";
       fragLinesEl.appendChild(div);
-      typeText(div, "\u201C" + fragParagraphs[pi] + "\u201D", 6, () => {
+      typeText(div, "\u201C" + fragParagraphs[pi] + "\u201D", 4, () => {
         pi++;
-        setTimeout(nextPara, 250);
+        setTimeout(nextPara, 150);
       });
     }
     nextPara();
@@ -653,7 +653,7 @@
       }
       systemLineEl.classList.remove("hidden");
       systemLineEl.classList.remove("warn");
-      typeText(systemLineEl, beat.text, 9, () => {
+      typeText(systemLineEl, beat.text, 4, () => {
         cBeatDone = true;
         cutsceneContinueBtn.classList.remove("hidden");
       });
@@ -666,7 +666,7 @@
       speakerTagEl.textContent = "@staticheadache404";
       speakerTagEl.classList.remove("warn");
       startTalking(CHASE);
-      typeText(dialogueBoxEl, beat.text, 7, () => {
+      typeText(dialogueBoxEl, beat.text, 4, () => {
         stopTalking(CHASE);
         cBeatDone = true;
         cutsceneContinueBtn.classList.remove("hidden");
@@ -679,7 +679,7 @@
         flashBlackout(450, () => {
           systemLineEl.classList.remove("hidden");
           systemLineEl.classList.add("warn");
-          typeText(systemLineEl, beat.text, 9, () => {
+          typeText(systemLineEl, beat.text, 4, () => {
             cBeatDone = true;
             cutsceneContinueBtn.classList.remove("hidden");
           });
