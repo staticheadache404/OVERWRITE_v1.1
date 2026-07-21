@@ -200,7 +200,7 @@
 <div id="crt">
   <div class="terminal">
     <div class="titlebar">
-      <span><span class="dot"></span>NODE_0x99</span>
+      <span><span class="dot"></span>OVERWRITE_v1.1</span>
       <span style="display:flex;align-items:center;gap:12px;">
         <button id="muteBtn" class="mute-btn" aria-label="Toggle sound">🔊</button>
         <span class="live"><span class="dot"></span>LIVE</span>
@@ -448,25 +448,25 @@
   // OPENING SPLASH
   // =================================================================
   const openingText =
-"================================================================\n" +
-"     [!] WARNING: UNAUTHORIZED SCADA OVERRIDE ATTEMPT [!]\n" +
-"================================================================\n" +
+"=================================================\n" +
+"[!] WARNING: UNAUTHORIZED SCADA OVERRIDE ATTEMPT [!]\n" +
+"=================================================\n" +
 "NODE ID: 0x99_TRANSIT // SUB-LEVEL PLATFORM 4\n" +
 "PROTOCOL: OVERWRITE_v1.1\n" +
 "FIREWALL STATUS: PARTIALLY COMPROMISED BY @STATICHEADACHE404\n" +
-"----------------------------------------------------------------\n" +
+"-------------------------------------------------\n" +
 "[TERMINAL STATUS]:\n" +
 "> Connection: ENCRYPTED PROXY RELAY\n" +
 "> Local Signal Drift: 88.4 Hz (High Distortion Detected)\n" +
 "> Objective: Solve 3 Non-Linear Security Ciphers to bypass node lockout and decrypt MYOSOTIS_DATA_FRAGMENT_04.\n\n" +
 "[CHASE_INCOMING_VOICE_LINE]:\n" +
 "\"Still think you can crack my node? Sweetheart, this isn't your average high school computer lab. You've got three spatial ciphers standing between you and my backup server. If your brain short-circuits midway through... don't worry, I've got a front-row seat on CCTV watching you fail.\"\n" +
-"----------------------------------------------------------------\n" +
+"--------------------------------------------------\n" +
 "[ SYSTEM WARNINGS & RULES ]:\n" +
 "1. Do NOT refresh or close the web during data defragmentation.\n" +
 "2. Answering incorrectly triggers signal noise (15kHz hum).\n" +
 "3. System lockouts are active; input precise keypad selections.\n" +
-"----------------------------------------------------------------";
+"---------------------------------------------------";
 
   document.getElementById("openingBlock").textContent = openingText;
 
@@ -723,19 +723,19 @@
     const timeStr = hh + ":" + mm + ":" + ss;
 
     const closingTop =
-"================================================================\n" +
-"          [SESSION TERMINATED // SIGNAL LOST]\n" +
-"================================================================\n" +
+"=================================================\n" +
+"       [SESSION TERMINATED // SIGNAL LOST]\n" +
+"=================================================\n" +
 "LOCATION: CENTRAL TRANSIT HUB // PLATFORM 4\n" +
 "CURRENT STATUS: ALL POWER TERMINATED (0% GRID OUTPUT)\n" +
 "TERMINAL ID: 0x99_TRANSIT\n" +
-"----------------------------------------------------------------\n" +
+"-------------------------------------------------\n" +
 "[SYSTEM LOG RECOVERY SUMMARY]:\n" +
 "[OK] SCADA Override Ciphers: RESOLVED (3/3)\n" +
 "[OK] Memory Defrag: MYOSOTIS_DATA_FRAGMENT_04 RECOVERED\n" +
 "[OK] Live Feed Stream: DISCONNECTED AT " + timeStr + "\n" +
 "[FAIL] Target (Technician): SIGNAL UNRESPONSIVE ON PLATFORM 4\n" +
-"----------------------------------------------------------------";
+"----------------------------------------------------";
 
     document.getElementById("closingBlockTop").textContent = closingTop;
     document.getElementById("closingPanel").classList.add("active");
