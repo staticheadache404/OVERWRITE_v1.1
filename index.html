@@ -252,7 +252,6 @@
         </div>
         <div class="cctv-frame" id="cctvFrame" data-label="">
           <img id="cctvImg" src="cctv_feed_cam04.jpg" alt="CCTV feed cam04" />
-          <img id="cctvImg2" src="cctv_feed_cam01.jpg" alt="CCTV feed cam01" />
         </div>
         <div class="system-line hidden" id="systemLine"></div>
         <div class="dialogue-box hidden" id="dialogueBox"></div>
@@ -652,7 +651,9 @@
   function renderCutsceneBeat(){
     const beat = cutsceneBeats[cIdx];
     hideCutsceneEls();
-    cutsceneContinueBtn.classList.add("hidden");
+    
+    // Make button visible immediately to allow fast-forwarding during the typewriter effect
+    cutsceneContinueBtn.classList.remove("hidden");
     cBeatDone = false;
 
     if(beat.type === "log"){
@@ -665,7 +666,6 @@
       systemLineEl.classList.remove("warn");
       typeText(systemLineEl, beat.text, 6, () => {
         cBeatDone = true;
-        cutsceneContinueBtn.classList.remove("hidden");
       });
       return;
     }
@@ -679,19 +679,20 @@
       typeText(dialogueBoxEl, beat.text, 6, () => {
         stopTalking(CHASE);
         cBeatDone = true;
-        cutsceneContinueBtn.classList.remove("hidden");
       });
       return;
     }
 
     if(beat.type === "blackout"){
+      // Temporarily hide during the static/flash transitions so the user can't skip before text starts typing
+      cutsceneContinueBtn.classList.add("hidden");
       playStatic(220, () => {
         flashBlackout(450, () => {
           systemLineEl.classList.remove("hidden");
           systemLineEl.classList.add("warn");
+          cutsceneContinueBtn.classList.remove("hidden");
           typeText(systemLineEl, beat.text, 4, () => {
             cBeatDone = true;
-            cutsceneContinueBtn.classList.remove("hidden");
           });
         });
       });
@@ -700,16 +701,17 @@
   }
 
   function advanceCutscene(){
+    // Fast-forward logic: if it's currently typing when clicked, instantly finish typing
     if(cIdx >= 0 && isTyping){
       const beat = cutsceneBeats[cIdx];
       if(beat.type === "chase") stopTalking(CHASE);
       const el = beat.type === "chase" ? dialogueBoxEl : systemLineEl;
       finishTyping(el, beat.text, () => {
         cBeatDone = true;
-        cutsceneContinueBtn.classList.remove("hidden");
       });
       return;
     }
+    // If it's not done animating (like a blackout transition), do nothing
     if(cIdx >= 0 && !cBeatDone) return;
 
     cIdx++;
