@@ -144,6 +144,25 @@
   .speaker-tag{ margin-top:8px; font-family:var(--font-display); font-size:18px; letter-spacing:.08em; color:var(--green-bright); text-shadow:0 0 6px rgba(185,255,214,0.5); }
   .speaker-tag.warn{ color:var(--red); text-shadow:0 0 6px rgba(255,59,59,0.6); }
 
+  /* ---------- CCTV feed frame ---------- */
+  .cctv-frame{
+    display:none; position:relative; width:100%; aspect-ratio:3/2; overflow:hidden;
+    border:1px solid var(--green-dim); margin-bottom:4px;
+    filter:saturate(0.75) contrast(1.05) brightness(0.9);
+  }
+  .cctv-frame.active{ display:block; }
+  .cctv-frame img{ width:100%; height:100%; object-fit:cover; display:block; animation:cctvFlicker 2.6s infinite; }
+  @keyframes cctvFlicker{ 0%,100%{opacity:1;} 92%{opacity:1;} 93%{opacity:.75;} 94%{opacity:1;} 97%{opacity:.85;} 98%{opacity:1;} }
+  .cctv-frame::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0.25) 1px, rgba(0,0,0,0) 2px);
+  }
+  .cctv-frame::after{
+    content:attr(data-label); position:absolute; top:6px; left:8px;
+    font-family:var(--font-display); font-size:14px; letter-spacing:.05em;
+    color:var(--green-bright); text-shadow:0 0 4px rgba(0,0,0,0.9), 0 0 6px rgba(185,255,214,0.6);
+  }
+
   .system-line{
     font-family:var(--font-display); font-size:17px; letter-spacing:.03em; color:var(--green-bright);
     text-align:center; padding:20px 6px; white-space:pre-line; text-shadow:0 0 6px rgba(185,255,214,0.4);
@@ -230,6 +249,9 @@
             <canvas id="waveform" width="220" height="84"></canvas>
           </div>
           <div class="speaker-tag" id="speakerTag"></div>
+        </div>
+        <div class="cctv-frame" id="cctvFrame" data-label="">
+          <img src="cctv_feed.jpg" alt="CCTV feed" />
         </div>
         <div class="system-line hidden" id="systemLine"></div>
         <div class="dialogue-box hidden" id="dialogueBox"></div>
@@ -427,7 +449,7 @@
   // =================================================================
   const openingText =
 "================================================================\n" +
-"    [!] WARNING: UNAUTHORIZED SCADA OVERRIDE ATTEMPT [!]\n" +
+"     [!] WARNING: UNAUTHORIZED SCADA OVERRIDE ATTEMPT [!]\n" +
 "================================================================\n" +
 "NODE ID: 0x99_TRANSIT // SUB-LEVEL PLATFORM 4\n" +
 "PROTOCOL: OVERWRITE_v1.1\n" +
@@ -589,14 +611,16 @@
 
   const cutsceneBeats = [
     { type:"log", text:"[SYSTEM OVERRIDE // LIVE FEED CONNECTED]\nLocation: Transit Hub - Platform 4 / Lower Tunnels\nTimestamp: 03:42 AM" },
-    { type:"log", text:"[CCTV_CAM_04 // FEED ACTIVE]\n> A technician in a yellow high-visibility vest is seen frantically running up the concrete stairs leading toward the Exit Arcade.\n> He reaches the top door, throws his weight against the push-bar, and bursts through." },
-    { type:"log", text:"[CCTV_CAM_01 // PLATFORM FEED]\n> The door at the top of the stairs opens—not into the street, but directly out onto Platform 4 again.\n> The technician stumbles back out onto the empty train platform he just tried to escape from.\n> He drops to his knees on the yellow safety line, clutching his head in panic." },
+    { type:"log", text:"[CCTV_CAM_04 // FEED ACTIVE]\n> A technician in a yellow high-visibility vest is seen frantically running up the concrete stairs leading toward the Exit Arcade.\n> He reaches the top door, throws his weight against the push-bar, and bursts through.", cctv:"CCTV_CAM_04" },
+    { type:"log", text:"[CCTV_CAM_01 // PLATFORM FEED]\n> The door at the top of the stairs opens—not into the street, but directly out onto Platform 4 again.\n> The technician stumbles back out onto the empty train platform he just tried to escape from.\n> He drops to his knees on the yellow safety line, clutching his head in panic.", cctv:"CCTV_CAM_01" },
     { type:"log", text:"[STATION ANNOUNCEMENT SYSTEM // AUTOMATED OVERRIDE]\n> (Speaker Crackle Text: Static pops overhead)\n> AUTOMATED VOICE LOG: \"Now arriving on Platform 4... Train 00... Nowhere.\"" },
     { type:"chase", text:"Look at his face. He's finally realizing it.\n\nIt doesn't matter how fast he runs up those stairs. Every door in this station has been re-routed to open back onto Platform 4. He's been running in circles for an hour, burning up his oxygen and screaming into a dead emergency phone." },
     { type:"chase", text:"Do you want to know the best part?\n\nI turned off the tunnel ventilation five minutes ago. In about three minutes, the air down on Platform 4 is going to get real thin. He's going to crawl back into one of those empty train cars, thinking it'll protect him... but 'He' is already waiting inside the front conductor booth." },
     { type:"blackout", text:"[SECURITY ALERT: STATION POWER TERMINATED]\n> Signal at Transit Hub Node 0x99: CRITICAL DROP\n> CCTV_CAM_01: SIGNAL LOST (BLACK SCREEN)" },
     { type:"chase", text:"Whoops. Power's out. Guess the show's over.\n\nThanks for hanging out while I wrapped that up. Your curiosity is cute, but remember... all tracks lead back to Platform 4 eventually.\n\nI'll see you in the next feed." }
   ];
+
+  const cctvFrameEl = document.getElementById("cctvFrame");
 
   let cIdx = -1;
   let cBeatDone = false;
@@ -606,6 +630,7 @@
     systemLineEl.classList.add("hidden");
     dialogueBoxEl.classList.add("hidden");
     spriteWrapEl.classList.remove("glitching");
+    cctvFrameEl.classList.remove("active");
   }
 
   function renderCutsceneBeat(){
@@ -615,6 +640,10 @@
     cBeatDone = false;
 
     if(beat.type === "log"){
+      if(beat.cctv){
+        cctvFrameEl.setAttribute("data-label", beat.cctv);
+        cctvFrameEl.classList.add("active");
+      }
       systemLineEl.classList.remove("hidden");
       systemLineEl.classList.remove("warn");
       typeText(systemLineEl, beat.text, 9, () => {
@@ -695,7 +724,7 @@
 
     const closingTop =
 "================================================================\n" +
-"            [SESSION TERMINATED // SIGNAL LOST]\n" +
+"          [SESSION TERMINATED // SIGNAL LOST]\n" +
 "================================================================\n" +
 "LOCATION: CENTRAL TRANSIT HUB // PLATFORM 4\n" +
 "CURRENT STATUS: ALL POWER TERMINATED (0% GRID OUTPUT)\n" +
