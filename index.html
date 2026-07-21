@@ -251,7 +251,7 @@
           <div class="speaker-tag" id="speakerTag"></div>
         </div>
         <div class="cctv-frame" id="cctvFrame" data-label="">
-          <img src="cctv_feed.jpg" alt="CCTV feed" />
+          <img id="cctvImg" src="cctv_feed_cam04.jpg" alt="CCTV feed" />
         </div>
         <div class="system-line hidden" id="systemLine"></div>
         <div class="dialogue-box hidden" id="dialogueBox"></div>
@@ -621,6 +621,11 @@
   ];
 
   const cctvFrameEl = document.getElementById("cctvFrame");
+  const cctvImgEl = document.getElementById("cctvImg");
+  const CCTV_IMAGES = {
+    "CCTV_CAM_04": "cctv_feed_cam04.jpg",
+    "CCTV_CAM_01": "cctv_feed_cam01.jpg"
+};
 
   let cIdx = -1;
   let cBeatDone = false;
@@ -642,6 +647,7 @@
     if(beat.type === "log"){
       if(beat.cctv){
         cctvFrameEl.setAttribute("data-label", beat.cctv);
+        cctvImgEl.src = CCTV_IMAGES[beat.cctv] || cctvImgEl.src;
         cctvFrameEl.classList.add("active");
       }
       systemLineEl.classList.remove("hidden");
