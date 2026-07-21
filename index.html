@@ -755,6 +755,20 @@
     typeText(document.getElementById("closingChaseLine"), chaseFinal, 7, null);
   }
 
+advanceCutscene(); // Kick off the cutscene
+  }
+
+  // NOTE: You are also missing the showClosingPanel function referenced earlier!
+  // Here is a placeholder so your code doesn't throw a ReferenceError later:
+  function showClosingPanel() {
+    document.getElementById("cutscenePanel").classList.remove("active");
+    document.getElementById("closingPanel").classList.add("active");
+    
+    const closingText = "[SYSTEM OFFLINE]\n\nOVERRIDE COMPLETE.";
+    document.getElementById("closingBlockTop").textContent = closingText;
+    document.getElementById("closingChaseLine").textContent = "See ya.";
+  }
+
 })();
 </script>
 </body>
