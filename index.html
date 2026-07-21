@@ -341,7 +341,7 @@
       const buf = imgData.data;
       for(let i = 0; i < buf.length; i += 4){
         const v = Math.random() * 255;
-        buf[i] = v * 0.2; buf[i+1] = v; buf[i+2] = v * 0.35; buf[i+3] = 255;
+        buf[i] = v * 0.2; buf[i+1] = v; buf[i+2] = v * 0.35; buf[i+3] = 550;
       }
       nctx.putImageData(imgData, 0, 0);
       frame++;
@@ -449,7 +449,7 @@
   // =================================================================
   const openingText =
 "=================================================\n" +
-"[!] WARNING: UNAUTHORIZED SCADA OVERRIDE ATTEMPT [!]\n" +
+"[!] WARNING: UNAUTHORIZED SCADA OVERRIDE ATTEMPT\n" +
 "=================================================\n" +
 "NODE ID: 0x99_TRANSIT // SUB-LEVEL PLATFORM 4\n" +
 "PROTOCOL: OVERWRITE_v1.1\n" +
@@ -460,13 +460,13 @@
 "> Local Signal Drift: 88.4 Hz (High Distortion Detected)\n" +
 "> Objective: Solve 3 Non-Linear Security Ciphers to bypass node lockout and decrypt MYOSOTIS_DATA_FRAGMENT_04.\n\n" +
 "[CHASE_INCOMING_VOICE_LINE]:\n" +
-"\"Still think you can crack my node? Sweetheart, this isn't your average high school computer lab. You've got three spatial ciphers standing between you and my backup server. If your brain short-circuits midway through... don't worry, I've got a front-row seat on CCTV watching you fail.\"\n" +
-"--------------------------------------------------\n" +
+"\Still think you can crack my node? This isn't your average high school computer lab. You've got three spatial ciphers standing between you and my backup server. If your brain short-circuits midway through... don't worry, I've got a front-row seat on CCTV watching you fail.\n" +
+"-------------------------------------------------\n" +
 "[ SYSTEM WARNINGS & RULES ]:\n" +
 "1. Do NOT refresh or close the web during data defragmentation.\n" +
 "2. Answering incorrectly triggers signal noise (15kHz hum).\n" +
 "3. System lockouts are active; input precise keypad selections.\n" +
-"---------------------------------------------------";
+"-------------------------------------------------";
 
   document.getElementById("openingBlock").textContent = openingText;
 
@@ -735,16 +735,16 @@
 "[OK] Memory Defrag: MYOSOTIS_DATA_FRAGMENT_04 RECOVERED\n" +
 "[OK] Live Feed Stream: DISCONNECTED AT " + timeStr + "\n" +
 "[FAIL] Target (Technician): SIGNAL UNRESPONSIVE ON PLATFORM 4\n" +
-"----------------------------------------------------";
+"--------------------------------------------------";
 
     document.getElementById("closingBlockTop").textContent = closingTop;
     document.getElementById("closingPanel").classList.add("active");
 
     const chaseFinal =
-"\"And just like that... darkness.\n\n" +
+"\And just like that... darkness.\n\n" +
 "Hope you enjoyed the live show. The air down on Platform 4 gets pretty cold when the HVAC units shut off, but hey—at least he won't have to worry about running up those stairs anymore.\n\n" +
 "I've already scrubbed my logs and moved my proxy to the next grid sector. You did surprisingly well with those SCADA riddles... makes me wonder how long you'd last if I rewired your doorway next.\n\n" +
-"Keep your head down. I'll be seeing you in the next feed.\"";
+"Keep your head down. I'll be seeing you in the next feed.\";
 
     typeText(document.getElementById("closingChaseLine"), chaseFinal, 7, null);
   }
