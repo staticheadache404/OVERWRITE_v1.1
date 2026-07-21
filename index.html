@@ -211,7 +211,7 @@
       <!-- ================= OPENING WARNING SPLASH ================= -->
       <section class="panel active" id="openingPanel">
         <div class="ascii-block" id="openingBlock"></div>
-        <button class="btn" id="initBtn">[ INITIALIZE OVERRIDE SEQUENCE ]</button>
+        <button class="btn hidden" id="initBtn">[ INITIALIZE OVERRIDE SEQUENCE ]</button>
       </section>
 
       <!-- ================= PART 2: RIDDLE PUZZLE ================= -->
@@ -469,9 +469,24 @@
 "3. System lockouts are active; input precise keypad selections.\n" +
 "-------------------------------------------------";
 
-  document.getElementById("openingBlock").textContent = openingText;
+  const openingBlockEl = document.getElementById("openingBlock");
+  const initBtn = document.getElementById("initBtn");
+  
+  // Line-by-line loading effect instead of typewriter
+  const openingLines = openingText.split('\n');
+  let currentLine = 0;
+  
+  const loadInterval = setInterval(() => {
+    if (currentLine < openingLines.length) {
+      openingBlockEl.textContent += openingLines[currentLine] + (currentLine < openingLines.length - 1 ? "\n" : "");
+      currentLine++;
+    } else {
+      clearInterval(loadInterval);
+      initBtn.classList.remove("hidden"); // Show button after loading is done
+    }
+  }, 45); // 45ms per line delay
 
-  document.getElementById("initBtn").addEventListener("click", function(){
+  initBtn.addEventListener("click", function(){
     unlockAudio();
     document.getElementById("openingPanel").classList.remove("active");
     playStatic(280, () => {
@@ -577,21 +592,16 @@
 
     const fragLinesEl = document.getElementById("fragLines");
     fragLinesEl.innerHTML = "";
-    let pi = 0;
-    function nextPara(){
-      if(pi >= fragParagraphs.length){
-        document.getElementById("continueFeedBtn").classList.remove("hidden");
-        return;
-      }
+    
+    // Display all fragment text immediately without typewriter animation
+    fragParagraphs.forEach(para => {
       const div = document.createElement("div");
       div.className = "frag-quote";
+      div.textContent = "\u201C" + para + "\u201D";
       fragLinesEl.appendChild(div);
-      typeText(div, "\u201C" + fragParagraphs[pi] + "\u201D", 5, () => {
-        pi++;
-        setTimeout(nextPara, 150);
-      });
-    }
-    nextPara();
+    });
+
+    document.getElementById("continueFeedBtn").classList.remove("hidden");
   }
 
   document.getElementById("continueFeedBtn").addEventListener("click", () => {
@@ -601,7 +611,7 @@
   });
 
   // =================================================================
-  // PART 4 — Cutscene (now click-driven via Continue button)
+  // PART 4 — Cutscene
   // =================================================================
   const stageEl       = document.getElementById("stage");
   const speakerTagEl  = document.getElementById("speakerTag");
